@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: labgpu
+      POSTGRES_USER: labgpu
+      POSTGRES_PASSWORD: labgpu_dev_local
+    volumes:
+      - dev-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  test-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: labgpu_test
+      POSTGRES_USER: labgpu_test
+      POSTGRES_PASSWORD: labgpu_test_local
+    volumes:
+      - test-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://labgpu:labgpu_dev_local@db:5432/labgpu
+      TEST_DATABASE_URL: postgresql+psycopg://labgpu_test:labgpu_test_local@test-db:5432/labgpu_test
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      SESSION_SECURE: ${SESSION_SECURE:-false}
+      LABGPU_ADMIN_PASSWORD: ${LABGPU_ADMIN_PASSWORD:-}
+      LABGPU_DEMO_PASSWORD: ${LABGPU_DEMO_PASSWORD:-}
+    volumes:
+      - ./evidence:/app/evidence
+
+volumes:
+  dev-data:
+  test-data:
