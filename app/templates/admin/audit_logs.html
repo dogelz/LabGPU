@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}审计日志 | LabGPU{% endblock %}
+{% block content %}
+<h1 class="h2">审计日志</h1>
+<form class="row g-2 align-items-end mb-3" method="get">
+  <div class="col-sm-4">
+    <label class="form-label" for="action">操作</label>
+    <input class="form-control" id="action" name="action" value="{{ filters.get('action', '') }}" maxlength="80">
+  </div>
+  <div class="col-sm-3">
+    <label class="form-label" for="target_type">对象类型</label>
+    <select class="form-select" id="target_type" name="target_type">
+      <option value="">全部</option>
+      <option value="booking"{% if filters.get('target_type') == 'booking' %} selected{% endif %}>预约</option>
+      <option value="gpu"{% if filters.get('target_type') == 'gpu' %} selected{% endif %}>GPU</option>
+    </select>
+  </div>
+  <div class="col-sm-3">
+    <label class="form-label" for="target_id">对象编号</label>
+    <input class="form-control" id="target_id" name="target_id" type="number" min="1" value="{{ filters.get('target_id', '') }}">
+  </div>
+  <input type="hidden" name="limit" value="{{ limit }}">
+  <div class="col-sm-2"><button class="btn btn-primary" type="submit">筛选</button></div>
+</form>
+<div class="table-responsive">
+  <table class="table">
+    <thead><tr><th scope="col">时间</th><th scope="col">操作人</th><th scope="col">操作</th><th scope="col">对象</th><th scope="col">结果与详情</th></tr></thead>
+    <tbody>
+      {% for entry, username in entries %}
+      <tr>
+        <td>{{ entry.created_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td>{{ username }}</td>
+        <td>{{ entry.action }}</td>
+        <td>{{ entry.target_type }} #{{ entry.target_id }}</td>
+        <td>{% for field, value in entry.detail.items() %}<div><strong>{{ field }}</strong> {{ value }}</div>{% endfor %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">没有符合条件的审计日志。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="text-body-secondary">时间以 Asia/Shanghai 显示。</p>
+<nav class="d-flex gap-3" aria-label="分页">
+  {% if previous_url %}<a href="{{ previous_url }}">上一页</a>{% endif %}
+  {% if next_url %}<a href="{{ next_url }}">下一页</a>{% endif %}
+</nav>
+{% endblock %}
