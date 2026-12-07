@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}预约 #{{ booking.id }} | LabGPU{% endblock %}
+{% block content %}
+<p><a href="/admin/bookings">返回预约列表</a></p>
+<h1 class="h2">预约 #{{ booking.id }}</h1>
+{% set labels = {'pending': '待审批', 'approved': '已批准', 'rejected': '已拒绝', 'cancelled': '已取消'} %}
+<dl class="row">
+  <dt class="col-sm-3">申请人</dt><dd class="col-sm-9">#{{ booking.user_id }}</dd>
+  <dt class="col-sm-3">GPU</dt><dd class="col-sm-9">#{{ booking.gpu_id }}</dd>
+  <dt class="col-sm-3">开始时间</dt><dd class="col-sm-9">{{ booking.start_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }} Asia/Shanghai</dd>
+  <dt class="col-sm-3">结束时间</dt><dd class="col-sm-9">{{ booking.end_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }} Asia/Shanghai</dd>
+  <dt class="col-sm-3">用途</dt><dd class="col-sm-9">{{ booking.purpose }}</dd>
+  <dt class="col-sm-3">状态</dt><dd class="col-sm-9">{{ labels[booking.status] }}</dd>
+  {% if booking.reviewed_by is not none %}
+  <dt class="col-sm-3">审批人</dt><dd class="col-sm-9">#{{ booking.reviewed_by }}</dd>
+  {% endif %}
+  {% if booking.reviewed_at %}
+  <dt class="col-sm-3">审批时间</dt><dd class="col-sm-9">{{ booking.reviewed_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }} Asia/Shanghai</dd>
+  {% endif %}
+  {% if booking.decision_reason %}
+  <dt class="col-sm-3">审批原因</dt><dd class="col-sm-9">{{ booking.decision_reason }}</dd>
+  {% endif %}
+</dl>
+{% macro action_form(action, label, reason_required) %}
+<form method="post" action="/admin/bookings/{{ booking.id }}/{{ action }}" class="border rounded p-3">
+  <input type="hidden" name="csrf_token" value="{{ token }}">
+  <label class="form-label" for="{{ action }}-reason">{{ label }}原因{% if reason_required %}（必填）{% endif %}</label>
+  <textarea class="form-control mb-2" id="{{ action }}-reason" name="decision_reason" maxlength="500"{% if reason_required %} required{% endif %}></textarea>
+  <button class="btn btn-outline-primary" type="submit">{{ label }}</button>
+</form>
+{% endmacro %}
+{% if token and booking.status in ['pending', 'approved'] %}
+<div class="d-flex flex-wrap gap-3">
+  {% if booking.status == 'pending' %}
+  {{ action_form('approve', '批准', false) }}
+  {{ action_form('reject', '拒绝', true) }}
+  {% endif %}
+  {{ action_form('cancel', '取消预约', true) }}
+</div>
+{% endif %}
+{% endblock %}

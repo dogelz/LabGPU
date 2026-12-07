@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}预约管理 | LabGPU{% endblock %}
+{% block content %}
+<h1 class="h2">预约管理</h1>
+<form class="d-flex align-items-end gap-2 mb-3" method="get">
+  <div>
+    <label class="form-label" for="status">状态</label>
+    <select class="form-select" id="status" name="status">
+      {% for key, label in [('pending', '待审批'), ('approved', '已批准'), ('rejected', '已拒绝'), ('cancelled', '已取消')] %}
+      <option value="{{ key }}"{% if key == status %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">筛选</button>
+</form>
+<div class="table-responsive">
+  <table class="table">
+    <thead><tr><th scope="col">预约</th><th scope="col">GPU</th><th scope="col">开始时间</th><th scope="col">结束时间</th></tr></thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td><a href="/admin/bookings/{{ booking.id }}">#{{ booking.id }}</a></td>
+        <td>#{{ booking.gpu_id }}</td>
+        <td>{{ booking.start_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ booking.end_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">没有符合条件的预约。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="text-body-secondary">时间以 Asia/Shanghai 显示。</p>
+{% endblock %}

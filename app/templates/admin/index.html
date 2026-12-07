@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}管理端 | LabGPU{% endblock %}
+{% block content %}
+<h1 class="h2">管理端</h1>
+<ul class="list-group">
+  <li class="list-group-item"><a href="/admin/bookings">待审批预约</a></li>
+  <li class="list-group-item"><a href="/admin/gpus">GPU 管理</a></li>
+  <li class="list-group-item"><a href="/admin/audit-logs">审计日志</a></li>
+</ul>
+{% endblock %}

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 11:38
-last_updated: 12-01-2026 11:38
+last_updated: 12-07-2026 13:55
 project: LabGPU
 project_key: NOKEY
 tracking_system: file-system
@@ -49,9 +49,9 @@ development_status:
   2-4-own-cancel: ready-for-dev
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-admin-pending: ready-for-dev
-  3-2-admin-decision: ready-for-dev
-  3-3-admin-cancel: ready-for-dev
-  3-4-audit-query: ready-for-dev
+  epic-3: in-progress
+  3-1-admin-pending: in-progress
+  3-2-admin-decision: in-progress
+  3-3-admin-cancel: in-progress
+  3-4-audit-query: in-progress
   epic-3-retrospective: optional

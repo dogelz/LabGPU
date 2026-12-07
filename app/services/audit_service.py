@@ -12,16 +12,17 @@ from app.models import AuditLog
 _SENSITIVE_KEYS = ("password", "passwd", "secret", "cookie", "token", "authorization", "apikey")
 
 
-def _redact_detail(value: Any) -> Any:
+def redact_detail(value: Any) -> Any:
+    """Remove sensitive keys recursively before retaining or displaying audit detail."""
     if isinstance(value, Mapping):
         clean = {}
         for key, item in value.items():
             normalized = re.sub(r"[^a-z0-9]", "", key.casefold())
             if not any(sensitive in normalized for sensitive in _SENSITIVE_KEYS):
-                clean[key] = _redact_detail(item)
+                clean[key] = redact_detail(item)
         return clean
     if isinstance(value, (list, tuple)):
-        return [_redact_detail(item) for item in value]
+        return [redact_detail(item) for item in value]
     return value
 
 
@@ -35,7 +36,7 @@ def record_event(
     detail: Mapping[str, Any],
 ) -> None:
     """Stage one successful event so the caller can commit or roll it back."""
-    payload = _redact_detail(detail)
+    payload = redact_detail(detail)
     payload["result"] = "success"
     db.add(
         AuditLog(
