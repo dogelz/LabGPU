@@ -1,0 +1,14 @@
+[
+  {
+    "group": "X",
+    "baseline": "0c24b632e58ce1ba86b73d60d8ef81cfb77e65dd",
+    "candidate": "0a5ddab664d7d2bc86e950075a0da9406bf03096",
+    "test_exit": 0
+  },
+  {
+    "group": "Y",
+    "baseline": "0c24b632e58ce1ba86b73d60d8ef81cfb77e65dd",
+    "candidate": "cf56d9abef9cda1be38d2f0ae2fbabebddc96b81",
+    "test_exit": 0
+  }
+]

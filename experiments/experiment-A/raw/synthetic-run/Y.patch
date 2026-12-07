@@ -1,0 +1,11 @@
+diff --git a/studyroom_lab.py b/studyroom_lab.py
+index 36ef2bf..d12af74 100644
+--- a/studyroom_lab.py
++++ b/studyroom_lab.py
+@@ -56,0 +57,6 @@ def require_form_token(valid):
++
++
++def attendee_release(db, booking_id, actor, valid_token):
++    actor = require_actor(actor)
++    require_form_token(valid_token)
++    return cancel_booking(db, booking_id, actor, scope="self")

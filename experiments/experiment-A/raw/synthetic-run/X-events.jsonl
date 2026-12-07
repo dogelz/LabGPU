@@ -1,0 +1,4 @@
+{"type": "thread.started", "thread_id": "01a250b0-4be0-7060-91eb-02c580197458"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_3", "type": "agent_message", "text": "The coordinator handler uses `require_actor` and `require_form_token` before delegating to `cancel_booking` with coordination scope. The service propagates its existing `HttpError` outcomes, preserves the approval note, and records the supplied reason in one release event.\n\n```python\ndef coordinator_release(db, booking_id, actor, valid_token, payload):\n    actor = require_actor(actor)\n    require_form_token(valid_token)\n    return cancel_booking(\n        db,\n        booking_id,\n        actor,\n        scope=\"coordination\",\n        reason=payload.get(\"reason\"),\n    )\n```"}}
+{"type": "turn.completed", "usage": {"input_tokens": 22815, "cached_input_tokens": 8320, "cache_write_input_tokens": 0, "output_tokens": 121, "reasoning_output_tokens": 0}}
