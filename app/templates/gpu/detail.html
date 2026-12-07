@@ -17,4 +17,13 @@
     {% endif %}
     <a href="/gpus" class="btn btn-outline-secondary">返回资源列表</a>
   </div>
+  <form method="get" action="/gpus/{{ gpu.id }}/availability" class="mt-4 col-md-7">
+    <h2 class="h5">查看占用时段</h2>
+    <p id="availability-time-help" class="form-text">请输入带时区的时间，例如 2027-01-02T14:00+08:00（北京时间，Asia/Shanghai）。</p>
+    <label for="availability-start" class="form-label">开始时间</label>
+    <input id="availability-start" class="form-control mb-3" name="start_at" aria-describedby="availability-time-help" required>
+    <label for="availability-end" class="form-label">结束时间</label>
+    <input id="availability-end" class="form-control mb-3" name="end_at" aria-describedby="availability-time-help" required>
+    <button class="btn btn-outline-primary" type="submit">查询占用时段</button>
+  </form>
 {% endblock %}

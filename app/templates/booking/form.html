@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}申请预约 · LabGPU{% endblock %}
+{% block content %}
+  <h1>申请预约</h1>
+  {% if error_message %}<p class="alert alert-danger" role="alert">{{ error_message }}</p>{% endif %}
+  {% if gpus %}
+    <form action="/bookings" method="post" class="col-md-7">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="gpu-id" class="form-label">GPU</label>
+      <select id="gpu-id" name="gpu_id" class="form-select mb-3" required>
+        <option value="">选择 GPU</option>
+        {% for gpu in gpus %}
+          <option value="{{ gpu.id }}"{% if values.get('gpu_id') == gpu.id|string %} selected{% endif %}>{{ gpu.name }}（{{ gpu.hostname }}）</option>
+        {% endfor %}
+      </select>
+      <p id="booking-time-help" class="form-text">请输入带时区的时间，例如 2027-01-02T14:00+08:00（北京时间，Asia/Shanghai）。</p>
+      <label for="start-at" class="form-label">开始时间</label>
+      <input id="start-at" class="form-control mb-3" name="start_at" value="{{ values.get('start_at', '') }}" aria-describedby="booking-time-help" required>
+      <label for="end-at" class="form-label">结束时间</label>
+      <input id="end-at" class="form-control mb-3" name="end_at" value="{{ values.get('end_at', '') }}" aria-describedby="booking-time-help" required>
+      <label for="purpose" class="form-label">用途</label>
+      <textarea id="purpose" class="form-control mb-3" name="purpose" maxlength="500" rows="3" required>{{ values.get('purpose', '') }}</textarea>
+      <button class="btn btn-primary" type="submit">提交预约</button>
+    </form>
+  {% else %}
+    <p>当前没有可预约的 GPU。</p>
+  {% endif %}
+  <a class="d-inline-block mt-3" href="/bookings">我的预约</a>
+{% endblock %}
