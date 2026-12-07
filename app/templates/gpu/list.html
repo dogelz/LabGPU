@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ "GPU 管理" if management else "GPU 资源" }} · LabGPU{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1>{{ "GPU 管理" if management else "GPU 资源" }}</h1>
+    {% if management %}
+      <a href="/admin/gpus/new" class="btn btn-primary">新增 GPU</a>
+    {% elif principal.role == "admin" %}
+      <a href="/admin/gpus" class="btn btn-outline-primary">管理 GPU</a>
+    {% endif %}
+  </div>
+  {% if gpus %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th scope="col">名称</th><th scope="col">主机名</th><th scope="col">型号</th>
+            <th scope="col">显存</th><th scope="col">状态</th>
+            {% if management %}<th scope="col">操作</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for gpu in gpus %}
+            <tr>
+              <th scope="row"><a href="/gpus/{{ gpu.id }}">{{ gpu.name }}</a></th>
+              <td>{{ gpu.hostname }}</td><td>{{ gpu.model }}</td><td>{{ gpu.vram_gb }} GB</td>
+              <td>{{ status_labels[gpu.status] }}</td>
+              {% if management %}
+                <td>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-primary btn-sm" href="/admin/gpus/{{ gpu.id }}/edit">编辑</a>
+                    {% if gpu.status != "inactive" %}
+                      <form method="post" action="/admin/gpus/{{ gpu.id }}/deactivate">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">停用</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>暂无 GPU 资源。</p>
+  {% endif %}
+{% endblock %}
