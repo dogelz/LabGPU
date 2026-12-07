@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}GPU 占用时段 · LabGPU{% endblock %}
+{% block content %}
+  <h1>GPU #{{ gpu_id }} 占用时段</h1>
+  {% if slots %}
+    <p class="text-body-secondary">北京时间（Asia/Shanghai）</p>
+    <ul>
+      {% for slot in slots %}
+        <li>{{ slot.start_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }} 至 {{ slot.end_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>查询时段内没有已占用的区间。</p>
+  {% endif %}
+  <a href="/gpus/{{ gpu_id }}">返回 GPU 详情</a>
+{% endblock %}
