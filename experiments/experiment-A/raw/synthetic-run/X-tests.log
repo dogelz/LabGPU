@@ -1,0 +1,8 @@
+test_access_rules (test_studyroom_lab.ReleaseContract.test_access_rules) ... ok
+test_approval_preserved_and_repeated_request_denied (test_studyroom_lab.ReleaseContract.test_approval_preserved_and_repeated_request_denied) ... ok
+test_requested_booking (test_studyroom_lab.ReleaseContract.test_requested_booking) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK

@@ -77,4 +77,4 @@ docker compose -p labgpu-perf run --rm --no-deps web locust -f tests/performance
 
 - A 负责需求、认证和 GPU 管理。B 负责架构、数据库、预约和并发验证。C 负责 Story 与 Sprint、管理端、集成和课程证据。
 - [Epic 与 Story](_bmad-output/planning-artifacts/epics.md)、[Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[架构及验收矩阵](_bmad-output/planning-artifacts/architecture.md)、[接口契约](docs/implementation-contract.md)。
-- [决策日志](decision-log.md)、[C 的 AI 协作与复验记录](evidence/ai-conversations/member-c/)、[实验 A](experiments/experiment-A/design.md)、[实验 B](experiments/experiment-B/change-request.md)、[复盘](retrospective.md)、[演示证据](evidence/demo/)。真实压测数据、全栈验收 SHA、完整的 AI 工具和模型版本记录及演示录屏在对应工作完成后登记。
+- [决策日志](decision-log.md)、[C 的 AI 协作与复验记录](evidence/ai-conversations/member-c/)、[实验 A 实测报告](experiments/experiment-A/report.md)、[实验 B](experiments/experiment-B/change-request.md)、[复盘](retrospective.md)、[演示证据](evidence/demo/)。全栈验收 SHA 和压测数据见上方课程提交材料。

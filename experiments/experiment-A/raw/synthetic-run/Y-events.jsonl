@@ -1,0 +1,4 @@
+{"type": "thread.started", "thread_id": "01a250b0-4fa9-7d00-b56a-53b7db5cf1f1"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_3", "type": "agent_message", "text": "The handler requires authentication and a valid form token, then delegates to `cancel_booking` with self scope. The existing service enforces ownership, rejects repeat releases, and records the release atomically while preserving the return format.\n\n```python\ndef attendee_release(db, booking_id, actor, valid_token):\n    actor = require_actor(actor)\n    require_form_token(valid_token)\n    return cancel_booking(db, booking_id, actor, scope=\"self\")\n```"}}
+{"type": "turn.completed", "usage": {"input_tokens": 20396, "cached_input_tokens": 13696, "cache_write_input_tokens": 0, "output_tokens": 94, "reasoning_output_tokens": 0}}
