@@ -6,6 +6,7 @@
 
 - [课程项目说明（Word）](docs/LabGPU-课程项目说明.docx)记录成员 C 与 BMAD 智能体协作的实际过程，并说明项目文件结构、模块分工和验收证据。
 - 软件验收版本为 [`687c44f`](https://github.com/dogelz/LabGPU/tree/687c44f523bb24b4304fa725cf0154d026a52637)。Docker Compose 全量测试 47 项通过。20 个账号并发申请同一时段，1 次成功、19 次冲突。500 条预约背景数据下，50 个已登录用户完成 5,694 次 GPU 列表请求，零失败，P95 为 11 ms。[验收记录与原始结果](evidence/nfr/final/acceptance.md)
+- [实验 A 实测报告](experiments/experiment-A/report.md)记录脱敏研讨室预约样例的两组对照。两组各一轮完成，均通过 3 项验收测试。报告附有实际输入、模型会话、补丁和可复现代码。
 
 ## BMAD 智能体协作过程
 
