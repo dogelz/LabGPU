@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ gpu.name }} · LabGPU{% endblock %}
+{% block content %}
+  <h1>{{ gpu.name }}</h1>
+  <dl class="row">
+    <dt class="col-sm-3">主机名</dt><dd class="col-sm-9">{{ gpu.hostname }}</dd>
+    <dt class="col-sm-3">型号</dt><dd class="col-sm-9">{{ gpu.model }}</dd>
+    <dt class="col-sm-3">显存</dt><dd class="col-sm-9">{{ gpu.vram_gb }} GB</dd>
+    <dt class="col-sm-3">状态</dt><dd class="col-sm-9">{{ status_labels[gpu.status] }}</dd>
+  </dl>
+  <div class="d-flex flex-wrap gap-2">
+    {% if gpu.status == "active" %}
+      <a href="/bookings/new?gpu_id={{ gpu.id }}" class="btn btn-primary">预约 GPU</a>
+    {% endif %}
+    {% if principal.role == "admin" %}
+      <a href="/admin/gpus/{{ gpu.id }}/edit" class="btn btn-outline-primary">编辑</a>
+    {% endif %}
+    <a href="/gpus" class="btn btn-outline-secondary">返回资源列表</a>
+  </div>
+{% endblock %}
