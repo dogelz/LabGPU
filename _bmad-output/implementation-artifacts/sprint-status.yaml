@@ -1,0 +1,57 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-01-2026 11:38
+last_updated: 12-01-2026 11:38
+project: LabGPU
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts/stories
+development_status:
+  epic-1: backlog
+  1-1-login-logout: ready-for-dev
+  1-2-gpu-list: ready-for-dev
+  1-3-gpu-detail: ready-for-dev
+  1-4-gpu-management: ready-for-dev
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-booking-create: ready-for-dev
+  2-2-booking-conflict: ready-for-dev
+  2-3-own-bookings: ready-for-dev
+  2-4-own-cancel: ready-for-dev
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-admin-pending: ready-for-dev
+  3-2-admin-decision: ready-for-dev
+  3-3-admin-cancel: ready-for-dev
+  3-4-audit-query: ready-for-dev
+  epic-3-retrospective: optional
