@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}预约 #{{ booking.id }} · LabGPU{% endblock %}
+{% block content %}
+  <h1>预约 #{{ booking.id }}</h1>
+  <p class="text-body-secondary">北京时间（Asia/Shanghai）</p>
+  <dl class="row">
+    <dt class="col-sm-3">GPU</dt><dd class="col-sm-9"><a href="/gpus/{{ booking.gpu_id }}">#{{ booking.gpu_id }}</a></dd>
+    <dt class="col-sm-3">开始</dt><dd class="col-sm-9">{{ booking.start_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</dd>
+    <dt class="col-sm-3">结束</dt><dd class="col-sm-9">{{ booking.end_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</dd>
+    <dt class="col-sm-3">用途</dt><dd class="col-sm-9">{{ booking.purpose }}</dd>
+    <dt class="col-sm-3">状态</dt><dd class="col-sm-9">{{ status_labels[booking.status] }}</dd>
+    {% if booking.decision_reason %}
+      <dt class="col-sm-3">审批原因</dt><dd class="col-sm-9">{{ booking.decision_reason }}</dd>
+    {% endif %}
+  </dl>
+  {% if booking.status in ("pending", "approved") %}
+    <form method="post" action="/bookings/{{ booking.id }}/cancel" class="mb-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn btn-outline-danger" type="submit">取消预约</button>
+    </form>
+  {% endif %}
+  <a href="/bookings">我的预约</a>
+{% endblock %}

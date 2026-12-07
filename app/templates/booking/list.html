@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}我的预约 · LabGPU{% endblock %}
+{% block content %}
+  <h1>我的预约</h1>
+  <a class="btn btn-primary mb-3" href="/bookings/new">申请预约</a>
+  {% if bookings %}
+    <div class="table-responsive">
+      <table class="table">
+        <caption>预约时间为北京时间（Asia/Shanghai）</caption>
+        <thead><tr><th scope="col">预约</th><th scope="col">GPU</th><th scope="col">开始</th><th scope="col">结束</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          {% for booking in bookings %}
+            <tr>
+              <th scope="row"><a href="/bookings/{{ booking.id }}">#{{ booking.id }}</a></th>
+              <td><a href="/gpus/{{ booking.gpu_id }}">#{{ booking.gpu_id }}</a></td>
+              <td>{{ booking.start_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>{{ booking.end_at.astimezone(display_tz).strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>{{ status_labels[booking.status] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>你还没有预约。</p>
+  {% endif %}
+{% endblock %}
