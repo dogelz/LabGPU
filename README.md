@@ -4,15 +4,23 @@
 
 ## 课程提交材料
 
-- [课程项目说明（Word）](docs/LabGPU-课程项目说明.docx)记录成员 C 与 BMAD 智能体协作的实际过程，并说明项目文件结构、模块分工和验收证据。
+- [小组项目报告（Word）](docs/LabGPU-课程项目说明.docx)记录成员 A、B、C 的人机协作、交接和成果，说明项目文件结构与验收证据。
 - 软件验收版本为 [`687c44f`](https://github.com/dogelz/LabGPU/tree/687c44f523bb24b4304fa725cf0154d026a52637)。Docker Compose 全量测试 47 项通过。20 个账号并发申请同一时段，1 次成功、19 次冲突。500 条预约背景数据下，50 个已登录用户完成 5,694 次 GPU 列表请求，零失败，P95 为 11 ms。[验收记录与原始结果](evidence/nfr/final/acceptance.md)
 - [实验 A 实测报告](experiments/experiment-A/report.md)记录脱敏研讨室预约样例的两组对照。两组各一轮完成，均通过 3 项验收测试。报告附有实际输入、模型会话、补丁和可复现代码。
 
 ## BMAD 智能体协作过程
 
-成员 C 在 Codex 对话中提供课程分工以及 A 的 PRD、B 的架构和接口契约，先让助手做开工检查，再拆分 3 个 Epic、12 张 Story 并规划两个 Sprint。Sprint 跟踪文件使用 BMAD v6.12.1 的 `sprint_plan.py` 生成和校验。开发时按接口契约先做 C1 审计基础和 C2 管理端，缺失的模块先以测试替身验证边界，等 A、B2 正式代码到位后再跑真实集成。
+| 成员 | 智能体协作与交付 | 过程证据 |
+| --- | --- | --- |
+| A | 整理 Product Brief、PRD 和调研材料。Codex 预审核对角色、范围与验收条件，提出补充预约案例及明确占用规则。A 随后交付认证、权限和 GPU 管理。 | [M1 预审与交接](evidence/research/m1-review-draft.md)、[A 模块 PR](https://github.com/dogelz/LabGPU/pull/3) |
+| B | 根据 A 的 PRD，借助 Codex 并参照 BMAD 架构指南整理五条 ADR 和接口契约。交付数据库迁移、预约与并发验证，复测锁争用、事务回滚和合成种子。 | [架构评审材料](evidence/ai-conversations/member-b/2026-12-01-architecture-review.md)、[B2 实测](evidence/verification/member-b-b2.md) |
+| C | 将需求与架构拆为 3 个 Epic、12 张 Story 和两个 Sprint。用 BMAD 规划脚本校验跟踪表，交付 Docker、管理端和审计，再接入 A、B 的正式模块，跑全栈验收。 | [C1 复验](evidence/ai-conversations/member-c/2026-12-01-c1-handoff.md)、[C2 集成](evidence/ai-conversations/member-c/2026-12-07-c2-progress.md) |
 
-成员 C 确认以现有 M2 契约开工，并转达小组对交接的约定。已交付并验证的模块继续推进合入，真实缺失的代码仍由对应成员交付。相关输入、人工取舍与复验结果可在记录中核对。[开工检查](evidence/ai-conversations/member-c/2026-12-01-preflight.md) · [决策日志](decision-log.md) · [C2 联调记录](evidence/ai-conversations/member-c/2026-12-07-c2-progress.md)
+小组以需求和接口契约衔接分工，依次合入 B1、C1、A、B2 和 C2。成员 C 转达的交接约定是已交付且验证通过的模块继续推进，未到位的代码由对应成员交付。[接口契约](docs/implementation-contract.md) · [人机决策日志](decision-log.md)
+
+### AI 使用声明
+
+项目记录中的 AI 工具为 OpenAI Codex。BMAD v6.12.1 的 `sprint_plan.py` 用于生成和校验 Sprint 状态。实验 A 的两组均使用 Codex CLI 0.174.0 和 `gpt-6.2-sol`，推理强度为 low。早期预审及日常开发会话的模型版本以各自原始会话为准，现有归档未列出具体版本。[实验 A 会话及模型记录](experiments/experiment-A/raw/README.md)
 
 ## 项目文件结构
 
