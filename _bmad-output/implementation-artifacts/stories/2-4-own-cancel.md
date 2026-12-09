@@ -1,6 +1,6 @@
 # S2.4 取消本人预约
 
-**状态** ready-for-dev，验收与接口依据已对齐。实际开工受下列依赖约束。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 B。
 **需求** FR-06、FR-07。
 **前置依赖** S2.1、S2.3，C1 审计接口。
@@ -16,4 +16,4 @@
 ## 接口与证据
 
 - 契约接口为 `POST /bookings/{booking_id}/cancel`。
-- 计划的测试位置为 `tests/unit/test_booking.py`、`tests/integration/test_e2e.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`unit/test_booking.py`](../../../tests/unit/test_booking.py)、[`integration/test_booking_concurrency.py`](../../../tests/integration/test_booking_concurrency.py)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。

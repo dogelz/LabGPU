@@ -1,6 +1,6 @@
 # S3.4 筛选与分页查看审计
 
-**状态** in-progress，C2 管理路由和模板已实现，待接入 A 的认证和 B2 的预约服务。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 C。
 **需求** FR-09，NFR-03。
 **前置依赖** C1 审计写入、A 的权限、A 与 B2 的事件产出。
@@ -16,4 +16,4 @@
 ## 接口与证据
 
 - 契约接口为 `GET /admin/audit-logs`。
-- 计划的测试位置为 `tests/integration/test_admin.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`integration/test_admin.py`](../../../tests/integration/test_admin.py)、[`integration/test_e2e.py`](../../../tests/integration/test_e2e.py)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。

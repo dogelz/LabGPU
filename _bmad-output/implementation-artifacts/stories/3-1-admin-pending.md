@@ -1,6 +1,6 @@
 # S3.1 查看并筛选待审预约
 
-**状态** in-progress，C2 管理路由和模板已实现，待接入 A 的认证和 B2 的预约服务。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 C。
 **需求** FR-08，NFR-03。
 **前置依赖** A 的管理员权限，B2 的管理端读取接口。
@@ -16,4 +16,4 @@
 ## 接口与证据
 
 - 契约接口为 `GET /admin`、`GET /admin/bookings`、`GET /admin/bookings/{booking_id}`。
-- 计划的测试位置为 `tests/integration/test_admin.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`integration/test_admin.py`](../../../tests/integration/test_admin.py)、[`unit/test_booking.py`](../../../tests/unit/test_booking.py)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。

@@ -1,6 +1,6 @@
 # S1.4 新增、编辑和停用 GPU
 
-**状态** ready-for-dev，验收与接口依据已对齐。实际开工受下列依赖约束。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 A。
 **需求** FR-04、FR-09，NFR-03。
 **前置依赖** S1.1，B1 模型和 C1 审计接口。
@@ -17,4 +17,4 @@
 ## 接口与证据
 
 - 契约接口为 `/admin/gpus` 下的新增、编辑和停用入口。
-- 计划的测试位置为 `tests/unit/test_gpu.py`、`tests/integration/test_admin.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`unit/test_gpu.py`](../../../tests/unit/test_gpu.py)、[`unit/test_auth.py`](../../../tests/unit/test_auth.py)、[`integration/test_booking_concurrency.py`](../../../tests/integration/test_booking_concurrency.py)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。
