@@ -1,6 +1,6 @@
 # S1.2 浏览 GPU 列表
 
-**状态** ready-for-dev，验收与接口依据已对齐。实际开工受下列依赖约束。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 A。
 **需求** FR-02，NFR-02。
 **前置依赖** S1.1，GPU 模型。
@@ -16,4 +16,4 @@
 ## 接口与证据
 
 - 契约接口为 `GET /gpus`。
-- 计划的测试位置为 `tests/unit/test_gpu.py`、`tests/performance/locustfile.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`unit/test_gpu.py`](../../../tests/unit/test_gpu.py)、[`integration/test_e2e.py`](../../../tests/integration/test_e2e.py)。性能实测见[压测统计](../../../evidence/nfr/final/nfr02_stats.csv)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。

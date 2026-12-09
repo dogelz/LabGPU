@@ -1,6 +1,6 @@
 # S1.1 登录与退出
 
-**状态** ready-for-dev，验收与接口依据已对齐。实际开工受下列依赖约束。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 A。
 **需求** FR-01，NFR-03。
 **前置依赖** B1 的用户模型，C1 运行骨架。
@@ -17,4 +17,4 @@
 ## 接口与证据
 
 - 契约接口为 `GET /login`、`POST /login`、`POST /logout`。
-- 计划的测试位置为 `tests/unit/test_auth.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`unit/test_auth.py`](../../../tests/unit/test_auth.py)、[`integration/test_e2e.py`](../../../tests/integration/test_e2e.py)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。

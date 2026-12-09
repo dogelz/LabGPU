@@ -11,5 +11,6 @@
 | 实际 Web HTTP 链路 | 登录、GPU 列表、预约、审批、审计、管理员取消和重订通过。验证普通用户审批和缺 CSRF 请求返回 403 | [HTTP 结果](http-smoke.log) |
 | NFR-01 同一时段并发 | 20 个账号同时申请，1 个 HTTP 201，19 个 HTTP 409 `booking_conflict`。数据库只留下 1 条预约和 1 条创建审计 | [并发测试输出](pytest.log) |
 | NFR-02 性能 | 专用库连续两次播种后均为 500 条。50 个会话全部登录后测量 `GET /gpus`。5,694 次请求、0 失败、P95 11 ms，课设上限为 2,000 ms | [种子行数](seed.log)、[统计](nfr02_stats.csv)、[时序](nfr02_stats_history.csv) |
+| NFR-03 权限与审计 | 未登录访问受保护 JSON 为 401，普通用户和缺 CSRF 的管理员被拒绝，返回 403。状态转换和对应审计一同提交，审计写入失败后的业务回滚通过 | [认证测试](../../../tests/unit/test_auth.py)、[端到端结果](pytest.xml)、[并发及回滚测试](../../../tests/integration/test_booking_concurrency.py) |
 
 实际执行 `python -m pytest -q -rs -s -p no:cacheprovider`。性能运行使用 `locust -f tests/performance/locustfile.py --headless -u 50 -r 10 -t 2m --stop-timeout 10 --host http://web:8000 --csv /app/evidence/nfr/final/nfr02 --csv-full-history`。时序记录中可观测的 50 用户稳态采样窗口为 111 秒。功能验收与测试账号均使用合成数据。

@@ -1,6 +1,6 @@
 # S3.2 批准或拒绝待审预约
 
-**状态** in-progress，C2 管理路由和模板已实现，待接入 A 的认证和 B2 的预约服务。
+**状态** done，已合入并在软件验收版本 `687c44f` 复核。
 **实现负责人** 成员 C。
 **需求** FR-08、FR-09，NFR-03。
 **前置依赖** S3.1，A 的权限与 CSRF，B2 的状态转换服务。
@@ -17,4 +17,4 @@
 ## 接口与证据
 
 - 契约接口为 `POST /admin/bookings/{booking_id}/approve`、`POST /admin/bookings/{booking_id}/reject`。
-- 计划的测试位置为 `tests/integration/test_admin.py`、`tests/integration/test_e2e.py`。测试尚未运行。执行后补实际测试用例、提交和证据链接。
+- 验证见 [`integration/test_admin.py`](../../../tests/integration/test_admin.py)、[`integration/test_e2e.py`](../../../tests/integration/test_e2e.py)、[`integration/test_booking_concurrency.py`](../../../tests/integration/test_booking_concurrency.py)。参见[最终验收记录](../../../evidence/nfr/final/acceptance.md)及[pytest 原始结果](../../../evidence/nfr/final/pytest.xml)。

@@ -10,7 +10,7 @@ A 已记录 M1 通过。当前使用 A 分支 `969b1e3` 的 PRD 文件作为规�
 
 ## 需求追溯
 
-| Story | 需求 | 执行成员 | 计划验证 |
+| Story | 需求 | 执行成员 | 验证入口 |
 | --- | --- | --- | --- |
 | [S1.1 登录与退出](../implementation-artifacts/stories/1-1-login-logout.md) | FR-01、NFR-03 | A | `tests/unit/test_auth.py` |
 | [S1.2 浏览 GPU 列表](../implementation-artifacts/stories/1-2-gpu-list.md) | FR-02、NFR-02 | A | `tests/unit/test_gpu.py`、`tests/performance/locustfile.py` |
@@ -26,6 +26,8 @@ A 已记录 M1 通过。当前使用 A 分支 `969b1e3` 的 PRD 文件作为规�
 | [S3.4 筛选与分页查看审计](../implementation-artifacts/stories/3-4-audit-query.md) | FR-09、NFR-03 | C | `tests/integration/test_admin.py` |
 
 FR-06 → [ADR-002](https://github.com/dogelz/LabGPU/blob/2ae443c/docs/adr/ADR-002-postgresql.md)、[ADR-003](https://github.com/dogelz/LabGPU/blob/2ae443c/docs/adr/ADR-003-gpu-row-lock.md) → S2.2、S2.4 → `tests/integration/test_booking_concurrency.py` 和时段释放验收。FR-08 → [ADR-001](https://github.com/dogelz/LabGPU/blob/2ae443c/docs/adr/ADR-001-modular-monolith.md)、[ADR-003](https://github.com/dogelz/LabGPU/blob/2ae443c/docs/adr/ADR-003-gpu-row-lock.md)、[ADR-004](https://github.com/dogelz/LabGPU/blob/2ae443c/docs/adr/ADR-004-jinja2.md)、[ADR-005](https://github.com/dogelz/LabGPU/blob/2ae443c/docs/adr/ADR-005-manual-gpu.md) → S3.1–S3.3 → `tests/integration/test_admin.py`、`tests/integration/test_e2e.py`。测试路径为执行计划。
+
+统一的覆盖范围及验收版本见[项目收尾复盘](../../retrospective.md)，单张 Story 包含实际测试和原始结果的链接。
 
 ## Epic 1: 用户与 GPU
 
